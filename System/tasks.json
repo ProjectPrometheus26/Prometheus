@@ -1,0 +1,326 @@
+[
+  {
+    "id": "task-001",
+    "title": "Bootstrap Prometheus v2 operating structure",
+    "project": "prometheus-system",
+    "owner": "atlas",
+    "assignedAgent": "atlas",
+    "status": "done",
+    "priority": "high",
+    "stage": "ops",
+    "createdAt": "2026-04-28T16:13:25.881746Z",
+    "updatedAt": "2026-04-28T16:39:41.074995Z",
+    "deadline": "",
+    "summary": "Create canonical Prometheus folders, operational state files, platform skeleton, lean agent role cards, and OpenClaw agent configuration.",
+    "objective": "Establish Lean Prometheus v2 as a file-backed, low-token execution organisation.",
+    "nextStep": "Complete.",
+    "artifactPaths": [
+      "/Prometheus/Platform/catalogue/components.json",
+      "/Prometheus/Platform/platform.json",
+      "/Prometheus/Projects/prometheus-system/project.json",
+      "/Prometheus/System/openclaw-agent-config-summary.json",
+      "/Prometheus/System/requirements.md"
+    ],
+    "acceptanceCriteria": [
+      "Canonical /Prometheus/System, /Prometheus/Platform, /Prometheus/Projects directories exist",
+      "System truth JSON files exist",
+      "Initial platform components are present and registered",
+      "Atlas, Oracle, Forge, and Sentinel role cards exist",
+      "OpenClaw config defines the lean agent team and permits cross-agent communication"
+    ],
+    "blockers": [],
+    "notes": [
+      "Created from Jonny's Lean Prometheus v2 requirements.",
+      "Atlas reconciled Sentinel drift: created prometheus-system project Assets/Build/project.json and recorded OpenClaw agent config evidence summary."
+    ]
+  },
+  {
+    "id": "task-002",
+    "title": "Onboard Oracle, Forge, and Sentinel to Prometheus v2",
+    "project": "prometheus-system",
+    "owner": "atlas",
+    "assignedAgent": "atlas",
+    "status": "done",
+    "priority": "high",
+    "stage": "ops",
+    "createdAt": "2026-04-28T16:34:44.394988Z",
+    "updatedAt": "2026-04-28T16:39:41.074995Z",
+    "deadline": "",
+    "summary": "Initiate conversations with each non-Atlas agent giving Prometheus overview, their role, and specific operating parameters.",
+    "objective": "Confirm Oracle, Forge, and Sentinel understand their roles and can respond successfully.",
+    "nextStep": "Complete.",
+    "artifactPaths": [
+      "/Prometheus/Agents/forge/ROLE.md",
+      "/Prometheus/Agents/oracle/ROLE.md",
+      "/Prometheus/Agents/sentinel/ROLE.md",
+      "/Prometheus/Projects/prometheus-system/Documentation/oracle-onboarding-ack-20260428.md",
+      "/Prometheus/Projects/prometheus-system/Documentation/sentinel-audit-20260428-1637Z.md",
+      "/Prometheus/System/agents.json",
+      "/Prometheus/System/requirements.md"
+    ],
+    "acceptanceCriteria": [
+      "Oracle returns a success acknowledgement",
+      "Forge returns a success acknowledgement",
+      "Sentinel returns a success acknowledgement"
+    ],
+    "blockers": [],
+    "notes": [
+      "Oracle and Forge returned success acknowledgements; Sentinel retry completed successfully and performed watchdog audit. Atlas accepted this as Sentinel onboarding success."
+    ]
+  },
+  {
+    "id": "task-003",
+    "title": "Deploy persistent Prometheus PHP webserver",
+    "project": "prometheus-system",
+    "owner": "atlas",
+    "assignedAgent": "atlas",
+    "status": "done",
+    "priority": "high",
+    "stage": "ops",
+    "createdAt": "2026-04-29T08:30:15Z",
+    "updatedAt": "2026-04-29T08:30:15Z",
+    "deadline": "",
+    "summary": "Provisioned a user-level systemd service that serves /home/prometheus/.openclaw/workspace/Prometheus on port 8000 using PHP 8.3.6 from a local user-space install.",
+    "objective": "Make the Prometheus workspace available through a persistent PHP-capable webserver on port 8000.",
+    "nextStep": "Complete. Manage with: systemctl --user status|restart prometheus-web.service",
+    "artifactPaths": [
+      "/home/prometheus/.config/systemd/user/prometheus-web.service",
+      "/home/prometheus/.local/bin/php",
+      "/home/prometheus/.local/php-root/usr/bin/php8.3",
+      "/Prometheus/.prometheus-web-health.php"
+    ],
+    "acceptanceCriteria": [
+      "Webserver serves /Prometheus as document root on port 8000",
+      "PHP files execute successfully",
+      "Service is enabled for automatic restart and user-session boot persistence",
+      "Linger is enabled for the prometheus user"
+    ],
+    "blockers": [],
+    "notes": [
+      "Verified http://127.0.0.1:8000/Platform/catalogue/index.html returns HTTP 200.",
+      "Verified http://127.0.0.1:8000/.prometheus-web-health.php executes PHP and returns PHP 8.3.6.",
+      "Service listens on 0.0.0.0:8000 and Restart=always is configured."
+    ]
+  },
+  {
+    "id": "task-004",
+    "title": "Health check OpenClaw platform configuration",
+    "project": "prometheus-system",
+    "owner": "atlas",
+    "assignedAgent": "atlas",
+    "status": "done",
+    "priority": "high",
+    "stage": "ops",
+    "createdAt": "2026-04-29T08:39:30Z",
+    "updatedAt": "2026-04-29T08:39:30Z",
+    "deadline": "",
+    "summary": "Checked OpenClaw gateway service, configuration health, logs, resources, ports, and endpoint responsiveness. Found token mismatch after restart, unstable Bonjour/mDNS in WSL, non-loopback bind warning, and slow startup model/pricing fetches.",
+    "objective": "Confirm OpenClaw is running and identify configuration issues behind login/restart and sluggishness symptoms.",
+    "nextStep": "Await Jonny approval before changing gateway bind/mDNS behaviour.",
+    "artifactPaths": [
+      "/Prometheus/Projects/prometheus-system/Documentation/openclaw-health-check-20260429-0938.md",
+      "/home/prometheus/.openclaw/openclaw.json",
+      "/home/prometheus/.config/systemd/user/openclaw-gateway.service"
+    ],
+    "acceptanceCriteria": [
+      "Gateway service status checked",
+      "Configuration health checked",
+      "Recent logs inspected for restart/login issues",
+      "Responsiveness/resource pressure checked",
+      "Findings recorded"
+    ],
+    "blockers": [],
+    "notes": [
+      "No failed user units and no current config corruption detected.",
+      "Token mismatch events explain login issues after restart.",
+      "Bonjour/mDNS instability and pricing/model fetch timeouts likely explain sluggish startup."
+    ]
+  },
+  {
+    "id": "task-005",
+    "title": "Build full Prometheus Platform Catalogue",
+    "project": "prometheus-system",
+    "owner": "atlas",
+    "assignedAgent": "forge",
+    "status": "done",
+    "priority": "high",
+    "stage": "implementation",
+    "createdAt": "2026-04-29T09:28:00Z",
+    "updatedAt": "2026-04-29T09:29:00Z",
+    "deadline": "",
+    "summary": "Refine /Prometheus/Platform/catalogue into the canonical reusable platform asset catalogue with dynamic components.json loading, search/filter, detail view, add/edit JSON generation, copy helpers, deprecation visibility, and complete initial component registration.",
+    "objective": "Make the Platform Catalogue reliable for Owners and Agents as the source of truth for reusable JS, CSS, PHP, and database platform assets.",
+    "nextStep": "Complete. Catalogue implemented and verified via local preview endpoints.",
+    "artifactPaths": [
+      "/Prometheus/Projects/prometheus-system/Documentation/platform-catalogue-requirements-20260429.md",
+      "/Prometheus/Platform/catalogue/index.html",
+      "/Prometheus/Platform/catalogue/catalogue.css",
+      "/Prometheus/Platform/catalogue/catalogue.js",
+      "/Prometheus/Platform/catalogue/components.json"
+    ],
+    "acceptanceCriteria": [
+      "Catalogue loads components.json dynamically and never hard-codes component entries",
+      "All registered components display with name, type, status, description, path, tags, and version",
+      "Search works across name, description, tags, path, and type",
+      "Filters work for type, status, tag, and owner",
+      "Selecting a component shows full detail including path, usage, example, dependencies, notes, version, timestamps, and tags",
+      "Copy buttons work for path/include/import, usage snippet, example snippet, and JSON definition",
+      "Add component form can generate a valid new JSON definition and update/download in-memory JSON",
+      "Edit component flow can generate an updated JSON definition and update/download in-memory JSON",
+      "Deprecated components remain visible and clearly marked with replacement/deprecation fields when present",
+      "Empty/missing components.json state is helpful",
+      "Initial required components are registered with full schema and agent-usable descriptions",
+      "Design is dark, clean, Prometheus-aligned, high readability, and usable from the preview URL"
+    ],
+    "blockers": [],
+    "notes": [
+      "Preview URL: http://127.0.0.1:8000/Platform/catalogue/index.html",
+      "Current components.json uses partial legacy fields; migrate entries to the required schema while preserving existing IDs where sensible.",
+      "If direct PHP write-back is not implemented, front-end-only generated JSON/download is acceptable for this task.",
+      "Forge implemented dynamic catalogue UI, filters/search/detail panel, copy helpers, front-end add/edit generated JSON, download, empty-state handling, deprecation visibility, and migrated component schema. Verified HTTP 200 for preview HTML, components.json, and catalogue.js."
+    ]
+  },
+  {
+    "id": "task-006",
+    "title": "Refine Platform Catalogue UI and fix modal bugs",
+    "project": "prometheus-system",
+    "owner": "atlas",
+    "assignedAgent": "forge",
+    "status": "done",
+    "priority": "high",
+    "stage": "implementation",
+    "createdAt": "2026-04-29T09:52:00Z",
+    "updatedAt": "2026-04-29T10:53:00Z",
+    "deadline": "",
+    "summary": "Fix catalogue add/edit modal bugs and refine the UI into a denser, split-pane, accordion-style catalogue with collapsible controls and anchored detail panel.",
+    "objective": "Improve usability and polish of the Platform Catalogue while preserving all source-of-truth catalogue functionality.",
+    "nextStep": "Complete. Catalogue UI refinements and modal fixes implemented and verified on preview endpoints.",
+    "artifactPaths": [
+      "/Prometheus/Projects/prometheus-system/Documentation/platform-catalogue-refinements-20260429.md",
+      "/Prometheus/Platform/catalogue/index.html",
+      "/Prometheus/Platform/catalogue/catalogue.css",
+      "/Prometheus/Platform/catalogue/catalogue.js",
+      "/Prometheus/Platform/catalogue/components.json"
+    ],
+    "acceptanceCriteria": [
+      "Modal close/cancel never triggers validation",
+      "Modal stays stable and does not flicker while scrolling",
+      "Modal overlay prevents interaction with background content",
+      "Top header/stats/actions are smaller and more compact",
+      "hero-copy catalogue description is removed",
+      "Search/filter controls are collapsible and compact",
+      "Component list is left-side single-column and collapsed by default",
+      "Catalogue items include friendly type icons",
+      "Detail panel is anchored on the right and independently scrollable",
+      "Main page overflow is minimised with separate list/detail scrolling",
+      "Existing dynamic catalogue, search/filter, detail, add/edit JSON, copy, and deprecation functions still work"
+    ],
+    "blockers": [],
+    "notes": [
+      "Jonny asked Forge to interpret and refine rather than over-prescribe exact visuals.",
+      "Forge implemented compact header, collapsible controls, single-column collapsed list with type icons, anchored independently scrollable detail pane, collapsible JSON lab, and modal close/cancel/scroll stability fixes. Verified JS syntax, components JSON validity, and HTTP 200 for preview HTML/JS/JSON."
+    ]
+  },
+  {
+    "id": "task-007",
+    "title": "Fix Platform Catalogue density and broken component list",
+    "project": "prometheus-system",
+    "owner": "atlas",
+    "assignedAgent": "forge",
+    "status": "done",
+    "priority": "high",
+    "stage": "implementation",
+    "createdAt": "2026-04-29T09:59:00Z",
+    "updatedAt": "2026-04-29T11:00:00Z",
+    "deadline": "",
+    "summary": "Address Jonny screenshot feedback: catalogue typography/components remain too large and the left component list is broken with overlapping rows/actions/text.",
+    "objective": "Make the catalogue compact, stable, readable, and usable at normal browser viewport sizes while preserving all existing functionality.",
+    "nextStep": "Complete. Density reduction and stable component list layout implemented and verified.",
+    "artifactPaths": [
+      "/Prometheus/Projects/prometheus-system/Documentation/platform-catalogue-density-list-fix-20260429.md",
+      "/Prometheus/Platform/catalogue/catalogue.css",
+      "/Prometheus/Platform/catalogue/index.html",
+      "/Prometheus/Platform/catalogue/catalogue.js"
+    ],
+    "acceptanceCriteria": [
+      "Typography and controls are significantly smaller across the catalogue",
+      "Component list rows are stable, readable, and do not overlap",
+      "Badges/icons/actions never collide with names/descriptions/metadata",
+      "Collapsed item state is clean and compact",
+      "Split list/detail layout and independent scrolling are preserved",
+      "Dynamic loading, search/filter, detail view, add/edit JSON, copy helpers, and deprecation visibility still work",
+      "JS syntax and JSON validity checks pass",
+      "Preview endpoint returns HTTP 200"
+    ],
+    "blockers": [],
+    "notes": [
+      "User screenshot shows severe overlap in left catalogue list after task-006; prioritise layout stability over fancy accordion behaviour.",
+      "Forge reduced global UI scale and rebuilt component cards as a stable two-row grid with full-width action bars, ellipsis constraints, and compact badges/buttons. Verified JS syntax, components JSON validity, and HTTP 200 preview endpoints."
+    ]
+  },
+  {
+    "id": "task-008",
+    "title": "Remove redundant Platform Catalogue row buttons",
+    "project": "prometheus-system",
+    "owner": "atlas",
+    "assignedAgent": "forge",
+    "status": "done",
+    "priority": "medium",
+    "stage": "implementation",
+    "createdAt": "2026-04-29T10:57:00Z",
+    "updatedAt": "2026-04-29T10:59:01Z",
+    "deadline": "",
+    "summary": "Remove redundant component-card/list row action buttons that are appearing off-screen, relying on duplicate actions already available in the detail pane.",
+    "objective": "Clean up the catalogue list rows so they remain compact, visible, and usable without clipped buttons.",
+    "nextStep": "Complete. Row-level action buttons removed; detail-pane actions preserved.",
+    "artifactPaths": [
+      "/Prometheus/Projects/prometheus-system/Documentation/platform-catalogue-card-button-cleanup-20260429.md",
+      "/Prometheus/Platform/catalogue/catalogue.css",
+      "/Prometheus/Platform/catalogue/catalogue.js",
+      "/Prometheus/Platform/catalogue/index.html"
+    ],
+    "acceptanceCriteria": [
+      "No component-card/list row buttons appear off-screen",
+      "Redundant row action buttons are removed",
+      "Detail pane copy/action buttons remain available and functional",
+      "List rows remain clearly selectable with hover/selected state",
+      "Existing dynamic catalogue functionality remains intact",
+      "JS syntax and preview endpoint checks pass"
+    ],
+    "blockers": [],
+    "notes": [
+      "Jonny prefers removing row buttons because equivalent controls already exist in the detail pane.",
+      "Forge removed redundant card row Details/Copy/Edit buttons, made the whole card keyboard-accessible/selectable, removed card-actions CSS, and verified JS syntax, JSON validity, and preview endpoints."
+    ]
+  },
+  {
+    "id": "task-009",
+    "title": "Inline Platform Catalogue card metadata badges",
+    "project": "prometheus-system",
+    "owner": "atlas",
+    "assignedAgent": "atlas",
+    "status": "done",
+    "priority": "low",
+    "stage": "implementation",
+    "createdAt": "2026-04-29T12:32:00Z",
+    "updatedAt": "2026-04-29T12:32:00Z",
+    "deadline": "",
+    "summary": "Removed the secondary component-card meta-line and moved type, owner, and version badges inline with the status badge using a small visual gap.",
+    "objective": "Final catalogue list-row polish before considering the catalogue done for now.",
+    "nextStep": "Complete.",
+    "artifactPaths": [
+      "/Prometheus/Platform/catalogue/catalogue.js",
+      "/Prometheus/Platform/catalogue/catalogue.css"
+    ],
+    "acceptanceCriteria": [
+      "Secondary card meta-line removed",
+      "Type/owner/version badges appear inline with status badge",
+      "Visual gap distinguishes status badge from metadata badges",
+      "Catalogue JS syntax and preview checks pass"
+    ],
+    "blockers": [],
+    "notes": [
+      "Implemented directly by Atlas as a small final refinement."
+    ]
+  }
+]

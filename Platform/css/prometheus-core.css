@@ -1,0 +1,11 @@
+:root {
+  --prometheus-bg: #0b1020;
+  --prometheus-surface: #121a2e;
+  --prometheus-text: #edf2ff;
+  --prometheus-muted: #9aa7c7;
+  --prometheus-accent: #7dd3fc;
+  --prometheus-border: rgba(255,255,255,0.12);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--prometheus-bg); color: var(--prometheus-text); font-family: system-ui, sans-serif; }

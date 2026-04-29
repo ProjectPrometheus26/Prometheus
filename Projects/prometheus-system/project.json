@@ -1,0 +1,19 @@
+{
+  "id": "prometheus-system",
+  "title": "Prometheus System",
+  "status": "active",
+  "owner": "jonny",
+  "assignedAgent": "atlas",
+  "createdAt": "2026-04-28T16:13:25.881746Z",
+  "updatedAt": "2026-04-29T10:53:00Z",
+  "canonicalPath": "/Prometheus/Projects/prometheus-system",
+  "entryPoint": "",
+  "repo": {
+    "provider": "github",
+    "name": "",
+    "url": "",
+    "defaultBranch": "main",
+    "integrationBranch": "dev"
+  },
+  "currentTaskId": ""
+}

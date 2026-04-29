@@ -1,0 +1,59 @@
+{
+  "id": "openclaw-lean-team-config",
+  "updatedAt": "2026-04-28T16:39:41.074995Z",
+  "configPath": "/home/prometheus/.openclaw/openclaw.json",
+  "runtimeAgentMapping": {
+    "main": "Atlas",
+    "oracle": "Oracle",
+    "forge": "Forge",
+    "sentinel": "Sentinel"
+  },
+  "configuredAgents": [
+    {
+      "id": "main",
+      "name": "Atlas",
+      "allowAgents": [
+        "main",
+        "oracle",
+        "forge",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "allowAgents": [
+        "main",
+        "oracle",
+        "forge",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "allowAgents": [
+        "main",
+        "oracle",
+        "forge",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "sentinel",
+      "name": "Sentinel",
+      "allowAgents": [
+        "main",
+        "oracle",
+        "forge",
+        "sentinel"
+      ]
+    }
+  ],
+  "agentToAgent": {
+    "maxPingPongTurns": 5
+  },
+  "sendPolicy": {
+    "default": "allow"
+  }
+}

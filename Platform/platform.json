@@ -1,0 +1,34 @@
+{
+  "id": "prometheus-platform",
+  "version": "0.1.0",
+  "owner": "platform",
+  "createdAt": "2026-04-28T16:13:25.881746Z",
+  "updatedAt": "2026-04-29T08:32:00Z",
+  "paths": {
+    "jsModules": "/Prometheus/Platform/js/modules",
+    "css": "/Prometheus/Platform/css",
+    "database": "/Prometheus/Platform/database",
+    "catalogue": "/Prometheus/Platform/catalogue",
+    "workspaceRoot": "/home/prometheus/.openclaw/workspace/Prometheus"
+  },
+  "lockedComponents": [
+    "constructElement.js",
+    "notify.js",
+    "conn.php",
+    "dbFunc.php",
+    "prometheus-core.css",
+    "prometheus-theme-dark.css",
+    "prometheus-components.css"
+  ],
+  "previewServer": {
+    "canonicalUse": "Previews of builds in progress and Prometheus catalogue access",
+    "documentRoot": "/home/prometheus/.openclaw/workspace/Prometheus",
+    "baseUrl": "http://127.0.0.1:8000",
+    "bind": "0.0.0.0:8000",
+    "service": "prometheus-web.service",
+    "manager": "systemd --user",
+    "phpEnabled": true,
+    "healthCheck": "http://127.0.0.1:8000/.prometheus-web-health.php",
+    "catalogueUrl": "http://127.0.0.1:8000/Platform/catalogue/index.html"
+  }
+}

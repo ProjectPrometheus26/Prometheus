@@ -1,0 +1,90 @@
+[
+  {
+    "id": "atlas",
+    "name": "Atlas",
+    "role": "Control plane",
+    "status": "active",
+    "owner": "jonny",
+    "emoji": "\ud83e\udded",
+    "roleCardPath": "/Prometheus/Agents/atlas/ROLE.md",
+    "responsibilities": [
+      "task creation",
+      "routing",
+      "priority",
+      "ownership",
+      "handoffs",
+      "Owner updates"
+    ],
+    "capabilityModes": [
+      "organisation",
+      "ops"
+    ],
+    "updatedAt": "2026-04-28T16:13:25.881746Z"
+  },
+  {
+    "id": "oracle",
+    "name": "Oracle",
+    "role": "Discovery engine",
+    "status": "active",
+    "owner": "prometheus",
+    "emoji": "\ud83d\udd2e",
+    "roleCardPath": "/Prometheus/Agents/oracle/ROLE.md",
+    "responsibilities": [
+      "research",
+      "validation",
+      "ideation",
+      "options",
+      "uncertainty reduction"
+    ],
+    "capabilityModes": [
+      "research",
+      "ideation"
+    ],
+    "updatedAt": "2026-04-28T16:13:25.881746Z"
+  },
+  {
+    "id": "forge",
+    "name": "Forge",
+    "role": "Delivery engine",
+    "status": "active",
+    "owner": "prometheus",
+    "emoji": "\u2692\ufe0f",
+    "roleCardPath": "/Prometheus/Agents/forge/ROLE.md",
+    "responsibilities": [
+      "requirements shaping",
+      "specification",
+      "build",
+      "self-review",
+      "polish",
+      "repo-ready output"
+    ],
+    "capabilityModes": [
+      "architecture",
+      "implementation",
+      "review",
+      "release"
+    ],
+    "updatedAt": "2026-04-28T16:34:55Z"
+  },
+  {
+    "id": "sentinel",
+    "name": "Sentinel",
+    "role": "Watchdog",
+    "status": "active",
+    "owner": "prometheus",
+    "emoji": "\ud83d\udee1\ufe0f",
+    "roleCardPath": "/Prometheus/Agents/sentinel/ROLE.md",
+    "responsibilities": [
+      "stale task detection",
+      "audit checks",
+      "truth-layer reconciliation",
+      "performance metrics",
+      "drift detection"
+    ],
+    "capabilityModes": [
+      "ops",
+      "review"
+    ],
+    "updatedAt": "2026-04-28T16:37:00Z"
+  }
+]

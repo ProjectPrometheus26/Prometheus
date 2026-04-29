@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "operatingModel": "lean-4-agent",
+  "taskStaleAfterMinutes": 30,
+  "allowedStatuses": [
+    "queued",
+    "active",
+    "blocked",
+    "review",
+    "done",
+    "cancelled"
+  ],
+  "allowedStages": [
+    "brief",
+    "research",
+    "ideation",
+    "spec",
+    "implementation",
+    "review",
+    "release",
+    "ops"
+  ],
+  "repositoryBranches": {
+    "stable": "main",
+    "integration": "dev",
+    "forbidden": [
+      "develop"
+    ]
+  },
+  "tokenMinimisation": {
+    "runtimePrompts": "short",
+    "loadOnly": [
+      "role card",
+      "current task",
+      "relevant project metadata",
+      "relevant files"
+    ],
+    "prefer": [
+      "file paths",
+      "summaries",
+      "single capable agent call"
+    ],
+    "avoid": [
+      "large pasted files",
+      "unnecessary handoffs",
+      "duplicated platform utilities"
+    ]
+  },
+  "updatedAt": "2026-04-29T08:32:00Z",
+  "previewServerPolicy": {
+    "useFor": [
+      "build previews",
+      "component catalogue",
+      "in-progress UI checks"
+    ],
+    "baseUrl": "http://127.0.0.1:8000",
+    "documentRoot": "/home/prometheus/.openclaw/workspace/Prometheus",
+    "service": "prometheus-web.service",
+    "manager": "systemd --user",
+    "notes": "Treat this preview server as the canonical local web surface for Prometheus work unless superseded in System truth files."
+  }
+}

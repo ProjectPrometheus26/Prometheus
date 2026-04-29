@@ -1,0 +1,2 @@
+.prometheus-card { background: var(--prometheus-surface); border: 1px solid var(--prometheus-border); border-radius: 14px; padding: 1rem; }
+.prometheus-button { border: 1px solid var(--prometheus-border); border-radius: 10px; padding: .6rem .9rem; background: var(--prometheus-accent); color: #06111f; cursor: pointer; }

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "event-20260429-001",
+    "timestamp": "2026-04-29T08:30:15Z",
+    "actor": "atlas",
+    "type": "webserver_deployed",
+    "summary": "Deployed and verified persistent PHP-capable Prometheus webserver: user systemd service prometheus-web.service serving /Prometheus on 0.0.0.0:8000."
+  },
+  {
+    "id": "event-20260429-002",
+    "timestamp": "2026-04-29T08:32:00Z",
+    "actor": "atlas",
+    "type": "operational_memory_recorded",
+    "summary": "Recorded http://127.0.0.1:8000 as the canonical Prometheus preview/catalogue server in platform.json and controls.json."
+  },
+  {
+    "id": "event-20260429-003",
+    "timestamp": "2026-04-29T08:39:30Z",
+    "actor": "atlas",
+    "type": "health_check_completed",
+    "summary": "Completed OpenClaw health check; recorded token mismatch, Bonjour/mDNS instability, non-loopback bind warning, and startup model/pricing timeout findings."
+  },
+  {
+    "id": "event-20260429-004",
+    "timestamp": "2026-04-29T09:28:00Z",
+    "actor": "atlas",
+    "type": "task_created",
+    "summary": "Created task-005 for Forge to build the full Prometheus Platform Catalogue to Jonny's requirements."
+  },
+  {
+    "id": "event-20260429-005",
+    "timestamp": "2026-04-29T09:52:00Z",
+    "actor": "atlas",
+    "type": "task_created",
+    "summary": "Created task-006 for Forge to fix Platform Catalogue modal bugs and refine layout/usability."
+  },
+  {
+    "id": "event-20260429-006",
+    "timestamp": "2026-04-29T09:59:00Z",
+    "actor": "atlas",
+    "type": "task_created",
+    "summary": "Created task-007 for Forge to fix catalogue density and broken overlapping component list from screenshot feedback."
+  },
+  {
+    "id": "event-20260429-007",
+    "timestamp": "2026-04-29T10:57:00Z",
+    "actor": "atlas",
+    "type": "task_created",
+    "summary": "Created task-008 for Forge to remove redundant Platform Catalogue row buttons that were appearing off-screen."
+  },
+  {
+    "id": "event-20260429-008",
+    "timestamp": "2026-04-29T12:32:00Z",
+    "actor": "atlas",
+    "type": "catalogue_refinement_completed",
+    "summary": "Completed final catalogue card metadata refinement: removed secondary meta-line and inlined metadata badges with status."
+  }
+]

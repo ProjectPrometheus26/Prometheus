@@ -1,0 +1,22 @@
+# Local runtime health/check files
+.prometheus-web-health.php
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Local environment/secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependency/build caches
+node_modules/
+vendor/
+dist/
+build/
+.cache/

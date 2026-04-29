@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prometheus Platform Catalogue</title>
+  <link rel="stylesheet" href="../css/prometheus-core.css">
+  <link rel="stylesheet" href="../css/prometheus-theme-dark.css">
+  <link rel="stylesheet" href="../css/prometheus-components.css">
+  <link rel="stylesheet" href="../css/notify-theme.css">
+  <link rel="stylesheet" href="catalogue.css">
+</head>
+<body class="theme-prometheus-dark">
+  <main class="catalogue-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Prometheus Platform</p>
+        <h1>Reusable Asset Catalogue</h1>
+      </div>
+      <div class="hero-actions">
+        <div id="summary" class="summary" aria-live="polite"></div>
+        <button id="addComponent" class="primary-button" type="button">Add component</button>
+        <button id="downloadJson" class="secondary-button" type="button">Download JSON</button>
+      </div>
+    </header>
+
+    <details class="controls" aria-label="Catalogue controls">
+      <summary><span>Search and filters</span><span id="activeFilterSummary">All components</span></summary>
+      <div class="controls-grid">
+        <label class="search-field">Search
+          <input id="search" type="search" placeholder="Name, description, tag, path, type...">
+        </label>
+        <label>Type<select id="typeFilter"><option value="">All types</option></select></label>
+        <label>Status<select id="statusFilter"><option value="">All statuses</option></select></label>
+        <label>Tag<select id="tagFilter"><option value="">All tags</option></select></label>
+        <label>Owner<select id="ownerFilter"><option value="">All owners</option></select></label>
+      </div>
+    </details>
+
+    <section class="workspace">
+      <section class="list-pane" aria-label="Components">
+        <div class="list-heading"><h2>Components</h2><span id="resultCount"></span></div>
+        <section id="catalogue" class="component-list" aria-live="polite"></section>
+      </section>
+      <aside id="detail" class="detail-panel" aria-live="polite"></aside>
+    </section>
+
+    <details class="json-lab prometheus-card">
+      <summary><span>Generated components.json</span><button id="copyAllJson" class="secondary-button" type="button">Copy full JSON</button></summary>
+      <p>Front-end edits update this in-memory source. Copy or download it, then commit the file to keep the catalogue canonical.</p>
+      <pre id="jsonOutput" tabindex="0"></pre>
+    </details>
+  </main>
+
+  <dialog id="componentDialog" class="component-dialog" aria-labelledby="dialogTitle">
+    <form id="componentForm" class="component-form">
+      <header>
+        <div><p class="eyebrow">Component definition</p><h2 id="dialogTitle">Add component</h2></div>
+        <button id="closeDialog" class="icon-button" aria-label="Close" type="button">×</button>
+      </header>
+      <input type="hidden" name="mode" value="add">
+      <div class="form-scroll">
+        <div class="form-grid">
+          <label>ID<input name="id" required placeholder="construct-element"></label>
+          <label>Name<input name="name" required placeholder="constructElement"></label>
+          <label>Type<select name="type" required></select></label>
+          <label>Status<select name="status" required></select></label>
+          <label>Path<input name="path" required placeholder="/Prometheus/Platform/js/modules/example.js"></label>
+          <label>Owner<input name="owner" required value="platform"></label>
+          <label>Version<input name="version" required value="1.0.0"></label>
+          <label>Created at<input name="createdAt" placeholder="YYYY-MM-DD"></label>
+          <label>Updated at<input name="updatedAt" placeholder="YYYY-MM-DD"></label>
+          <label>Tags<input name="tags" placeholder="dom, javascript, utility"></label>
+          <label>Dependencies<input name="dependencies" placeholder="construct-element, notify-theme-css"></label>
+          <label>Replacement ID<input name="replacementId" placeholder="new-component-id"></label>
+        </div>
+        <label>Description<textarea name="description" required rows="3"></textarea></label>
+        <label>Usage/import/include<textarea name="usage" rows="3"></textarea></label>
+        <label>Example<textarea name="example" rows="4"></textarea></label>
+        <label>Notes<textarea name="notes" rows="3"></textarea></label>
+        <label>Deprecation reason<textarea name="deprecationReason" rows="2"></textarea></label>
+      </div>
+      <menu>
+        <button id="cancelDialog" class="secondary-button" type="button">Cancel</button>
+        <button id="saveComponent" class="primary-button" type="submit">Update generated JSON</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="catalogue.js"></script>
+</body>
+</html>
