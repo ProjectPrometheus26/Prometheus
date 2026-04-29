@@ -54,5 +54,12 @@
     "actor": "atlas",
     "type": "catalogue_refinement_completed",
     "summary": "Completed final catalogue card metadata refinement: removed secondary meta-line and inlined metadata badges with status."
+  },
+  {
+    "id": "event-20260429-009",
+    "timestamp": "2026-04-29T12:44:00Z",
+    "actor": "atlas",
+    "type": "git_repo_initialised",
+    "summary": "Initialised /Prometheus as its own git repo, configured GitHub origin, and created local bootstrap commit; push awaits Owner auth."
   }
 ]

@@ -322,5 +322,42 @@
     "notes": [
       "Implemented directly by Atlas as a small final refinement."
     ]
+  },
+  {
+    "id": "task-010",
+    "title": "Connect Prometheus workspace to GitHub repository",
+    "project": "prometheus-system",
+    "owner": "atlas",
+    "assignedAgent": "atlas",
+    "status": "blocked",
+    "priority": "high",
+    "stage": "ops",
+    "createdAt": "2026-04-29T12:44:00Z",
+    "updatedAt": "2026-04-29T12:44:00Z",
+    "deadline": "",
+    "summary": "Initialised /home/prometheus/.openclaw/workspace/Prometheus as its own git repository, configured origin https://github.com/ProjectPrometheus26/Prometheus.git, created initial bootstrap commit on dev, and prepared branch policy main/dev. Push is blocked pending GitHub HTTPS authentication token/device setup by Owner.",
+    "objective": "Make /Prometheus the canonical repository root with main as stable and dev as integration.",
+    "nextStep": "Owner to create/provide local GitHub HTTPS authentication via PAT or GitHub CLI, then Atlas can push dev/main.",
+    "artifactPaths": [
+      "/Prometheus/.gitignore",
+      "/Prometheus/.git",
+      "/Prometheus/System/projects.json",
+      "/Prometheus/System/tasks.json"
+    ],
+    "acceptanceCriteria": [
+      "/Prometheus is a git repository root",
+      "origin remote points to GitHub Prometheus repository",
+      "dev branch contains initial commit",
+      "main branch exists remotely as stable branch",
+      "dev branch exists remotely as integration branch"
+    ],
+    "blockers": [
+      "GitHub HTTPS authentication is not yet configured in this WSL environment."
+    ],
+    "notes": [
+      "Initial local commit: 04ff157 Bootstrap Prometheus platform",
+      "Remote: https://github.com/ProjectPrometheus26/Prometheus.git",
+      "Recommended auth: GitHub fine-grained PAT with Contents read/write for this repository, pasted only into local terminal credential prompt."
+    ]
   }
 ]

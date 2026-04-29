@@ -6,16 +6,16 @@
     "owner": "jonny",
     "assignedAgent": "atlas",
     "createdAt": "2026-04-28T16:13:25.881746Z",
-    "updatedAt": "2026-04-29T12:32:00Z",
+    "updatedAt": "2026-04-29T12:44:00Z",
     "canonicalPath": "/Prometheus/Projects/prometheus-system",
     "entryPoint": "",
     "repo": {
       "provider": "github",
-      "name": "",
-      "url": "",
+      "name": "ProjectPrometheus26/Prometheus",
+      "url": "https://github.com/ProjectPrometheus26/Prometheus.git",
       "defaultBranch": "main",
       "integrationBranch": "dev"
     },
-    "currentTaskId": ""
+    "currentTaskId": "task-010"
   }
 ]
