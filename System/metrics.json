@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-04-29T12:44:00Z",
+  "updatedAt": "2026-04-29T12:50:00Z",
   "tasks": {
     "queued": 0,
     "active": 0,
-    "blocked": 1,
+    "blocked": 0,
     "review": 0,
-    "done": 9,
+    "done": 10,
     "cancelled": 0
   },
   "projects": {

@@ -6,7 +6,7 @@
     "owner": "jonny",
     "assignedAgent": "atlas",
     "createdAt": "2026-04-28T16:13:25.881746Z",
-    "updatedAt": "2026-04-29T12:44:00Z",
+    "updatedAt": "2026-04-29T12:50:00Z",
     "canonicalPath": "/Prometheus/Projects/prometheus-system",
     "entryPoint": "",
     "repo": {
@@ -16,6 +16,6 @@
       "defaultBranch": "main",
       "integrationBranch": "dev"
     },
-    "currentTaskId": "task-010"
+    "currentTaskId": ""
   }
 ]
